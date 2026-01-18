@@ -16,6 +16,7 @@ jobs:
     - name: Deploy PDF using Docker
       run: |
         docker run --rm \
+          --shm-size=1gb \
           -e PR="${{ github.event.inputs.repository }}" \
           -e GITHUB_TOKEN="${{ secrets.ALL_GITHUB_REPOS_TOKEN }}" \
           dockertrainereu/github-md2pdf:latest
