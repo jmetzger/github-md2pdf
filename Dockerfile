@@ -1,6 +1,6 @@
-FROM node:19-alpine3.15
+FROM node:22-alpine
 
-# Installs latest Chromium (100) package.
+# Installs Chromium from Alpine
 # + git that we need for our app 
 RUN apk add --no-cache \
       chromium \
@@ -25,7 +25,6 @@ COPY package*.json ./
 COPY modules modules
 COPY app.js .
 
-# Puppeteer v13.5.0 works with Chromium 100.
 RUN npm ci
 # If you are building your code for production
 # RUN npm ci --only=production
