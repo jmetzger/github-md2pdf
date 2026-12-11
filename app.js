@@ -28,14 +28,42 @@ var gitRepoFolder
 var url
 
 
+var path = require('path');
+
+/**
+ * Prefix relative image paths (markdown and html img) with the folder of the subpage
+ **/
+function rewriteImagePaths(p_line, p_dir) {
+    if (p_dir === '' || p_dir === '.') {
+        return p_line
+    }
+    var fix = function(u) {
+        if (/^([a-z][a-z0-9+.-]*:|\/\/|\/|#)/i.test(u)) {
+            return u
+        }
+        return path.posix.normalize(p_dir + '/' + u)
+    }
+    p_line = p_line.replace(/(!\[[^\]]*\]\()([^)\s]+)/g, function(m, a, u) {
+        return a + fix(u)
+    })
+    p_line = p_line.replace(/(<img\b[^>]*?\bsrc=["'])([^"']+)/gi, function(m, a, u) {
+        return a + fix(u)
+    })
+    return p_line
+}
+
 async function getSubpageAndTransform(p_path, p_content) {
 
     try {
         let _lines = fs.readFileSync('' + gitRepoFolder + p_path, 'utf8').split('\n');
         var _codeCounter = 0
 
+        var _docDir = path.posix.dirname(p_path).replace(/^\/+/, '')
+
         _lines.forEach(async function(_item, _index) {
 
+            // image paths are relative to the subpage, but all subpages end up in one file in the root
+            _item = rewriteImagePaths(_item, _docDir)
 
             // get rid of first line 
             if (_index > 0 && _item.substring(0, 1) == '#') {
