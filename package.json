@@ -8,8 +8,9 @@
     "start": "node app.js"
   },
   "dependencies": {
-    "md-to-pdf": "^5.2.0",
-    "sha1": "^1.1.1",
-    "shelljs": "^0.8.4"
+    "md-to-pdf": "5.2.4",
+    "puppeteer": "13.5.0",
+    "sha1": "1.1.1",
+    "shelljs": "0.8.5"
   }
 }

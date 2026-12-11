@@ -9,7 +9,6 @@ RUN apk add --no-cache \
       harfbuzz \
       ca-certificates \
       ttf-freefont \
-      yarn \
       git
 
 
@@ -27,15 +26,14 @@ COPY modules modules
 COPY app.js .
 
 # Puppeteer v13.5.0 works with Chromium 100.
-RUN yarn add puppeteer@13.5.0
-RUN npm install
+RUN npm ci
 # If you are building your code for production
 # RUN npm ci --only=production
 
 # currently not really necessary,
 # because puppeteer is started with --no-sandbox
 # in app.js -> markdown-to-pdf 
-RUN npm i\
+RUN true \
     # Add user so we don't need --no-sandbox.
     # same layer as npm install to keep re-chowned files from using up several hundred MBs more space
     && addgroup -S runner && adduser -S -G runner runner \

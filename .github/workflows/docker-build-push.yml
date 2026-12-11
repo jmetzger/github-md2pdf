@@ -2,6 +2,9 @@ name: Build and Push Docker Image
 
 on:
   workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
 
 env:
   DOCKER_IMAGE: dockertrainereu/github-md2pdf
@@ -30,6 +33,7 @@ jobs:
         images: ${{ env.DOCKER_IMAGE }}
         tags: |
           type=raw,value=latest
+          type=semver,pattern={{version}}
           type=sha,prefix={{branch}}-
           
     - name: Build and push Docker image
