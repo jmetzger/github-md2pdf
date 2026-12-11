@@ -19,7 +19,7 @@ jobs:
           --shm-size=1gb \
           -e PR="${{ github.event.inputs.repository }}" \
           -e GITHUB_TOKEN="${{ secrets.ALL_GITHUB_REPOS_TOKEN }}" \
-          dockertrainereu/github-md2pdf:1.1.0
+          dockertrainereu/github-md2pdf:1.2.0
           
     - name: Deployment Status
       run: |
