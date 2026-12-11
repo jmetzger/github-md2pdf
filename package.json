@@ -12,5 +12,8 @@
     "puppeteer": "13.5.0",
     "sha1": "1.1.1",
     "shelljs": "0.8.5"
+  },
+  "overrides": {
+    "basic-ftp": "^6.2.4"
   }
 }
