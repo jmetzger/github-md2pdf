@@ -119,6 +119,36 @@ async function _convertLinksInDocument2Anchors(p_content, p_links) {
 }
 
 
+/**
+ * Footer: page number and "powered by" (both not on page 1), page number left, powered by right
+ * Margins of md-to-pdf: left 20mm, right 40mm, bottom 30mm; footer is aligned to 20mm on both sides -> footer sits inside the bottom margin
+ **/
+async function addFooter(p_buffer) {
+    const { PDFDocument, StandardFonts, rgb } = require('pdf-lib')
+    const mm = 72 / 25.4
+    const doc = await PDFDocument.load(p_buffer)
+    const font = await doc.embedFont(StandardFonts.Helvetica)
+    const size = 8
+    const color = rgb(0.62, 0.62, 0.62)
+    const poweredBy = 'powered by Jochen "im Blaumann"\u2122'
+    const pages = doc.getPages()
+    pages.forEach(function(page, index) {
+        const { width } = page.getSize()
+        const y = 15 * mm
+        const rightEdge = width - 20 * mm
+        if (index > 0) {
+            page.drawText(poweredBy, {
+                x: rightEdge - font.widthOfTextAtSize(poweredBy, size),
+                y: y, size: size, font: font, color: color
+            })
+            page.drawText('Seite ' + (index + 1) + ' von ' + pages.length, {
+                x: 20 * mm, y: y, size: size, font: font, color: color
+            })
+        }
+    })
+    return Buffer.from(await doc.save())
+}
+
 async function createPdf(){
 
     const pdf = await mdToPdf({
@@ -131,7 +161,8 @@ async function createPdf(){
     )
 
     if (pdf) {
-       await fs.writeFileSync(pdf.filename, pdf.content);
+       var _content = await addFooter(pdf.content)
+       await fs.writeFileSync(pdf.filename, _content);
     }
 
 }
